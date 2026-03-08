@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Tête qui rigole</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #222;
+  }
+  #face {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+  }
+</style>
+</head>
+<body>
+<img id="face" src="https://em-content.zobj.net/source/microsoft-teams/363/grinning-face_1f600.png">
+
+<script>
+  const face = document.getElementById('face');
+  let x = window.innerWidth / 2;
+  let y = window.innerHeight / 2;
+
+  function placeFace() {
+    face.style.left = x + 'px';
+    face.style.top = y + 'px';
+  }
+
+  placeFace();
+
+  document.addEventListener('mousemove', (e) => {
+    const fx = x + 40;
+    const fy = y + 40;
+    const dx = e.clientX - fx;
+    const dy = e.clientY - fy;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    if (dist < 150) {
+      x -= dx / 2;
+      y -= dy / 2;
+
+      x = Math.max(0, Math.min(x, window.innerWidth - 80));
+      y = Math.max(0, Math.min(y, window.innerHeight - 80));
+
+      placeFace();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    x = Math.min(x, window.innerWidth - 80);
+    y = Math.min(y, window.innerHeight - 80);
+    placeFace();
+  });
+</script>
+</body>
+</html>
